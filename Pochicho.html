@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Pochicho</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#f6f1ff,#e6d9fa);
+  font-family:'Playfair Display', serif;
+}
+
+.card{
+  background:#ffffffee;
+  border-radius:34px;
+  padding:40px 28px 46px;
+  width:90%;
+  max-width:360px;
+  text-align:center;
+  box-shadow:0 22px 50px rgba(90,24,154,.2);
+  position:relative;
+}
+
+.iconos{
+  font-size:42px;
+  margin-bottom:18px;
+  opacity:0;
+  animation:fadeIn 2.5s ease forwards, breath 4s ease-in-out infinite;
+  animation-delay:.6s;
+}
+
+@keyframes fadeIn{to{opacity:1}}
+@keyframes breath{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+
+.texto-inicio{
+  color:#4c1d95;
+  font-size:14px;
+  line-height:1.75;
+  margin-bottom:22px;
+}
+
+h1{
+  color:#5b21b6;
+  font-size:22px;
+  margin-bottom:26px;
+  font-weight:400;
+}
+
+.buttons{
+  position:relative;
+  height:120px;
+}
+
+button{
+  border:none;
+  border-radius:30px;
+  padding:12px 32px;
+  font-size:15px;
+  cursor:pointer;
+  transition:all .35s ease;
+  position:absolute;
+  font-family:'Playfair Display', serif;
+}
+
+#yes{
+  background:#7c3aed;
+  color:white;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:10px;
+}
+
+#no{
+  background:#f1ebff;
+  color:#5b2b82;
+  left:50%;
+  transform:translateX(-50%);
+  top:10px;
+}
+
+.emoji{
+  position:absolute;
+  top:-10px;
+  font-size:14px;
+  animation:fall linear infinite;
+  opacity:.35;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+
+.secret{
+  opacity:0;
+  font-size:12px;
+  margin-top:14px;
+  transition:opacity .8s ease;
+}
+
+.secret.show{
+  opacity:.6;
+}
+
+.countdown{
+  margin-top:18px;
+  font-size:12px;
+  color:#6d28d9;
+  opacity:.7;
+  line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="iconos">🦊🌹</div>
+
+  <div class="texto-inicio">
+    Hay personas que llegan suavecito,<br>
+    y sin hacer ruido se vuelven hogar.<br>
+    Tú eres mi lugar seguro,<br>
+    mi risa diaria,<br>
+    mi decisión favorita.
+  </div>
+
+  <h1>¿Te gustaría ser mi San Valentín?</h1>
+
+  <div class="buttons">
+    <button id="no">No</button>
+    <button id="yes">Sí</button>
+  </div>
+</div>
+
+<script>
+let scale = 1;
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+noBtn.addEventListener("click", () => {
+  const x = Math.random() * 140 - 70;
+  const y = Math.random() * 60 - 30;
+  noBtn.style.transform = translate(${x}px, ${y}px);
+  scale += 0.15;
+  yesBtn.style.transform = translateX(-50%) scale(${scale});
+});
+
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+  <div id="final" style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    background:linear-gradient(135deg,#f6f1ff,#e6d9fa);
+    font-family:'Playfair Display', serif;
+    color:#4c1d95;
+    padding:32px;">
+    <div>
+      <h1 style="font-weight:400">
+        Sabía que dirías que sí 💜<br><br>
+        Nos vemos en <strong>OH BOK</strong><br>
+        14 de febrero de 2026<br>
+        a las 13:30<br><br>
+        Te amo, mi amor<br><br>
+        <em style="font-size:14px">
+        “Si estás leyendo esto, es porque elegiste quedarte.<br>
+        Y yo te seguiré eligiendo todos los días de mi vida,<br>
+        te amo.”
+        </em>
+      </h1>
+
+      <div class="countdown">
+        Y contando los días para nosotras… 💜<br>
+        <span id="time"></span><br>
+        para nuestro 08 de marzo
+      </div>
+
+      <div id="secret" class="secret">ChamCham</div>
+    </div>
+  </div>`;
+
+  iniciarCuentaRegresiva();
+
+  const secret = document.getElementById("secret");
+  let pressTimer;
+
+  document.getElementById("final").addEventListener("touchstart", () => {
+    pressTimer = setTimeout(() => secret.classList.add("show"), 1000);
+  });
+
+  document.getElementById("final").addEventListener("touchend", () => {
+    clearTimeout(pressTimer);
+  });
+});
+
+/* Cuenta regresiva — 08 marzo 2026 */
+function iniciarCuentaRegresiva(){
+  const objetivo = new Date("2026-03-08T00:00:00");
+  const timeEl = document.getElementById("time");
+
+  setInterval(() => {
+    const ahora = new Date();
+    const diff = objetivo - ahora;
+
+    if(diff <= 0){
+      timeEl.innerHTML = "Hoy 💜";
+      return;
+    }
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+
+    timeEl.innerHTML = ${d} días · ${h} horas · ${m} minutos;
+  }, 1000);
+}
+
+/* Lluvia de emojis */
+const emojis = ["💜","🦊","🌹"];
+setInterval(() => {
+  const e = document.createElement("div");
+  e.className = "emoji";
+  e.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+  e.style.left = Math.random() * 100 + "vw";
+  e.style.animationDuration = 7 + Math.random() * 4 + "s";
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 11000);
+}, 900);
+</script>
+
+</body>
+</html>
